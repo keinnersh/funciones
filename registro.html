@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login NATUEXPRESS</title>
+
+  <!-- Fuente -->
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+
+  <!-- RUTA RELATIVA (debe existir: sistema_pulpas/assets/css/registro.css) -->
+  <link rel="stylesheet" href="assets/css/registro.css">
+</head>
+<body>
+  <main>
+
+    <!-- Banner de mensajes (?e=...) -->
+    <div id="msg" style="display:none;max-width:640px;margin:18px auto;
+      background:#fff3cd;border:1px solid #ffeeba;color:#856404;padding:10px 14px;border-radius:8px;">
+    </div>
+
+    <div class="contenedor__todo">
+      <div class="caja__trasera">
+        <div class="caja__trasera-login">
+          <h3>¿Ya tienes una cuenta?</h3>
+          <p>Inicia sesión para entrar en la página</p>
+          <button id="btn__iniciar-sesion" type="button">Iniciar Sesión</button>
+        </div>
+        <div class="caja__trasera-register">
+          <h3>¿Aún no tienes una cuenta?</h3>
+          <p>Regístrate para que puedas iniciar sesión</p>
+          <button id="btn__registrarse" type="button">Regístrarse</button>
+        </div>
+      </div>
+
+      <div class="contenedor__login-register">
+        <!-- LOGIN -->
+        <form action="modules/usuarios/login.php" method="POST" class="formulario__login" novalidate>
+          <h2>Iniciar Sesión</h2>
+          <input type="text"     name="identificador" placeholder="Correo o Usuario" autocomplete="username" required>
+          <input type="password" name="password"      placeholder="Contraseña"       autocomplete="current-password" required>
+          <button type="submit">Entrar</button>
+        </form>
+
+        <!-- REGISTRO -->
+        <form action="modules/usuarios/registro_user.php" method="POST" class="formulario__register" novalidate>
+          <h2>Registrarse</h2>
+          <input type="text"     name="nombre"     placeholder="Nombre completo"    minlength="2" required>
+          <input type="email"    name="correo"     placeholder="Correo Electrónico" required>
+          <input type="text"     name="usuario"    placeholder="Usuario"            minlength="3" required>
+          <input type="password" name="contrasena" placeholder="Contraseña"         minlength="6" autocomplete="new-password" required>
+          <button type="submit">Registrarse</button>
+        </form>
+<script src="assets/js/index.js"></script>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Mensajes (?e=...) -->
+  <script>
+    (function () {
+      const map = {
+        'login_campos':   'Ingresa correo/usuario y contraseña.',
+        'login_no_user':  'Usuario no encontrado.',
+        'login_inactivo': 'Usuario inactivo. Contacta al administrador.',
+        'login_pwd':      'Contraseña incorrecta.',
+        'reg_ok':         'Usuario creado correctamente. ¡Ya puedes iniciar sesión!',
+        'reg_dup':        'El correo o usuario ya existe.',
+        'reg_campos':     'Completa todos los campos del registro.',
+        'sesion_cerrada': 'Sesión cerrada correctamente.',
+        'proteccion':     'Por favor inicia sesión para continuar.'
+      };
+      const e = new URLSearchParams(location.search).get('e');
+      if (e && map[e]) {
+        const box = document.getElementById('msg');
+        box.textContent = map[e];
+        box.style.display = 'block';
+      }
+
+      // Toggle simple entre login y registro (si tu CSS usa estas clases)
+      const btnLogin = document.getElementById('btn__iniciar-sesion');
+      const btnReg   = document.getElementById('btn__registrarse');
+      const formLogin = document.querySelector('.formulario__login');
+      const formReg   = document.querySelector('.formulario__register');
+
+      function showLogin() { formLogin.style.display = 'block'; formReg.style.display = 'none'; }
+      function showReg()   { formLogin.style.display = 'none';  formReg.style.display = 'block'; }
+
+      // Estado por defecto: mostrar login
+      showLogin();
+      btnLogin?.addEventListener('click', showLogin);
+      btnReg?.addEventListener('click', showReg);
+    })();
+  </script>
+
+
+
+</body>
+</html>
+
